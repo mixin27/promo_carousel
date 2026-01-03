@@ -1,6 +1,6 @@
 name: promo_carousel
-description: "A flexible, customizable promotional carousel package for Flutter with support for user-specific widget injection. Perfect for onboarding, feature announcements, and personalized promotions."
-version: 1.0.0
+description: "A flexible, customizable promotional carousel package for Flutter."
+version: 1.1.0
 homepage: https://github.com/mixin27/promo_carousel
 issue_tracker: https://github.com/mixin27/promo_carousel/issues
 
@@ -12,6 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.5.4
+  video_player: ^2.10.1
 
 dev_dependencies:
   flutter_test:
