@@ -28,6 +28,15 @@ A flexible, production-ready Flutter package for creating beautiful promotional 
 - 🧪 **Preview Mode** - Test all slides without rules
 - 🐛 **Debug Mode** - Detailed logging for development
 
+## 📱 Platform Support
+
+| Feature | Android | iOS | Web | macOS | Windows | Linux |
+|---------|:---:|:---:|:---:|:---:|:---:|:---:|
+| Core Carousel | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Images | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Animations | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Video Support** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+
 ## 📸 Preview
 
 <img src="screenshots/demo.png" width="300" alt="Promo Carousel Demo">
@@ -118,6 +127,8 @@ Built-in visual types available:
 - `PromoVisualType.searchBar` - Search bar animation
 - `PromoVisualType.featureHighlight` - Gradient highlight
 - `PromoVisualType.video` - Video player (requires video asset)
+  > [!IMPORTANT]
+  > Video support (`PromoVisualType.video`) is currently not available on **Windows** and **Linux** platforms due to `video_player` package limitations.
 - `PromoVisualType.custom` - Use with `customContentBuilder`
 
 ### Actions

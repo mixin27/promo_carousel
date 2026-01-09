@@ -1,3 +1,7 @@
+## 1.1.1
+
+- doc: Update `README.md` to add noticing of platforms support
+
 ## 1.1.0
 
 ### 🎉 Major Feature Release
