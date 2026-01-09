@@ -115,6 +115,17 @@ class PromoCarouselConfig {
   /// Show debug information
   final bool debugMode;
 
+  // ========== Feedback & Advanced Animation ==========
+
+  /// Global audio feedback for slide changes
+  final String? slideChangeSound;
+
+  /// Global audio feedback for CTA clicks
+  final String? ctaClickSound;
+
+  /// Whether to enable hero animations between slides
+  final bool enableHeroAnimations;
+
   /// Creates a new [PromoCarouselConfig]
   const PromoCarouselConfig({
     // Appearance
@@ -157,6 +168,11 @@ class PromoCarouselConfig {
 
     // Debug
     this.debugMode = false,
+
+    // Feedback
+    this.slideChangeSound,
+    this.ctaClickSound,
+    this.enableHeroAnimations = true,
   });
 
   /// Creates a config optimized for onboarding flows
@@ -224,6 +240,9 @@ class PromoCarouselConfig {
     HapticType? hapticFeedbackType,
     bool? respectReducedMotion,
     bool? debugMode,
+    String? slideChangeSound,
+    String? ctaClickSound,
+    bool? enableHeroAnimations,
   }) {
     return PromoCarouselConfig(
       borderRadius: borderRadius ?? this.borderRadius,
@@ -253,6 +272,9 @@ class PromoCarouselConfig {
       hapticFeedbackType: hapticFeedbackType ?? this.hapticFeedbackType,
       respectReducedMotion: respectReducedMotion ?? this.respectReducedMotion,
       debugMode: debugMode ?? this.debugMode,
+      slideChangeSound: slideChangeSound ?? this.slideChangeSound,
+      ctaClickSound: ctaClickSound ?? this.ctaClickSound,
+      enableHeroAnimations: enableHeroAnimations ?? this.enableHeroAnimations,
     );
   }
 }

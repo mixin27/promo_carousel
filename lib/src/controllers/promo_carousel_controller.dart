@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,6 +27,7 @@ class PromoCarouselController extends ChangeNotifier {
   Timer? _autoAdvanceTimer;
   bool _isAutoAdvancePaused = false;
   final Set<String> _viewedSlideIds = {};
+  final AudioPlayer _audioPlayer = AudioPlayer();
 
   /// Creates a new [PromoCarouselController]
   PromoCarouselController({
@@ -76,6 +78,16 @@ class PromoCarouselController extends ChangeNotifier {
       // Reset auto-advance timer
       if (config.autoAdvance) {
         _resetAutoAdvance();
+      }
+
+      // Play slide change sound
+      if (config.slideChangeSound != null) {
+        _playSound(config.slideChangeSound!);
+      } else {
+        final currentSlide = slides[_currentPage];
+        if (currentSlide.audioAsset != null) {
+          _playSound(currentSlide.audioAsset!);
+        }
       }
 
       notifyListeners();
@@ -164,6 +176,10 @@ class PromoCarouselController extends ChangeNotifier {
     if (config.debugMode) {
       debugPrint('PromoCarousel: CTA clicked - $slideId, $action, $target');
     }
+
+    if (config.ctaClickSound != null) {
+      _playSound(config.ctaClickSound!);
+    }
   }
 
   /// Completes the carousel
@@ -234,6 +250,18 @@ class PromoCarouselController extends ChangeNotifier {
     }
   }
 
+  // ========== Audio feedback ==========
+
+  void _playSound(String assetPath) async {
+    try {
+      await _audioPlayer.play(AssetSource(assetPath));
+    } catch (e) {
+      if (config.debugMode) {
+        debugPrint('PromoCarousel: Error playing sound $assetPath: $e');
+      }
+    }
+  }
+
   // ========== Persistence ==========
 
   /// Marks a slide as seen in persistent storage
@@ -276,6 +304,8 @@ class PromoCarouselController extends ChangeNotifier {
     String? currentVersion,
     List<String>? currentUserSegments,
     DeviceType? currentDeviceType,
+    String? currentCountry,
+    String? currentRegion,
     bool debugMode = false,
   }) async {
     final filtered = <PromoSlide>[];
@@ -299,6 +329,8 @@ class PromoCarouselController extends ChangeNotifier {
         currentVersion: currentVersion,
         currentUserSegments: currentUserSegments,
         currentDeviceType: currentDeviceType,
+        currentCountry: currentCountry,
+        currentRegion: currentRegion,
       )) {
         if (debugMode) {
           debugPrint('PromoCarousel: Filtered out ${slide.id} (rules not met)');
@@ -333,6 +365,7 @@ class PromoCarouselController extends ChangeNotifier {
   void dispose() {
     _autoAdvanceTimer?.cancel();
     pageController.dispose();
+    _audioPlayer.dispose();
     super.dispose();
   }
 }

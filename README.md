@@ -13,29 +13,23 @@ A flexible, production-ready Flutter package for creating beautiful promotional 
 - 💾 **Persistent State** - Tracks "show once" slides using SharedPreferences
 - 🌗 **Theme Support** - Automatically adapts to light and dark themes
 
-### Enhanced Features (v1.1)
-- ⏱️ **Auto-Advance** - Automatically progress through slides with configurable timing
-- 📊 **Analytics Callbacks** - Track views, clicks, skips, and completions
-- ⚡ **Skip All Button** - Let users bypass the entire carousel
-- 🎭 **Multiple Display Modes** - Dialog, bottom sheet, or fullscreen
-- 📏 **Progress Indicators** - Linear progress bar or custom indicators
-- 🎬 **Transition Types** - Slide, fade, scale, or rotate animations
-- 💨 **Backdrop Blur** - Add frosted glass effect to overlay
-- 📱 **Gesture Controls** - Swipe or tap to advance
-- ♿ **Haptic Feedback** - Tactile response on page changes
-- 🌍 **Remote Config Ready** - Load slides from JSON
-- 🔒 **Conditional Display** - Advanced filtering rules (dates, versions, segments, devices)
-- 🧪 **Preview Mode** - Test all slides without rules
-- 🐛 **Debug Mode** - Detailed logging for development
+### New in v1.2.0
+- 🎭 **Hero Animations** - Smooth transitions between the carousel and host app
+- 🔊 **Audio Feedback** - Global and per-slide sound effects
+- 🧊 **3D Transitions** - Cube and Flip 3D page transitions
+- 🗺️ **Geolocation Rules** - Filter slides by country and region
+- 🌐 **Internationalization** - Built-in support for multiple languages (EN, ES included)
+- 🖼️ **Enhanced Images** - Transparently handle local assets OR network images with caching
 
 ## 📱 Platform Support
 
 | Feature | Android | iOS | Web | macOS | Windows | Linux |
 |---------|:---:|:---:|:---:|:---:|:---:|:---:|
 | Core Carousel | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Images | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Images (Local/Network) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Animations | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Video Support** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| **Audio Feedback** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## 📸 Preview
 
@@ -49,7 +43,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  promo_carousel: ^1.1.0
+  promo_carousel: ^1.2.0
 ```
 
 Then run:
@@ -109,7 +103,11 @@ PromoSlide(
     showBeforeDate: DateTime(2025, 12, 31),
     userSegments: ['premium', 'beta'],
     deviceTypes: [DeviceType.mobile],
+    countries: ['US', 'CA'],           // Geolocation: Countries
+    regions: ['California', 'NY'],      // Geolocation: Regions
   ),
+  audioAsset: 'assets/sounds/promo.mp3', // Slide-specific sound
+  heroTag: 'promo_hero_image',         // Hero animation tag
   customContentBuilder: (context) {   // Optional custom widget
     return YourCustomWidget();
   },
@@ -141,6 +139,15 @@ Available CTA actions:
 - `PromoAction.close` - Simply close the modal
 - `PromoAction.custom` - Custom action with callback
 
+### Transition Types
+
+- `TransitionType.slide` - Horizontal slide
+- `TransitionType.fade` - Cross-fade effect
+- `TransitionType.scale` - Scaling animation
+- `TransitionType.rotate` - Rotation effect
+- `TransitionType.cube` - **(v1.2)** 3D Cube transition
+- `TransitionType.flip3D` - **(v1.2)** 3D Flip transition
+
 ### Configuration
 
 Customize appearance and behavior:
@@ -169,6 +176,13 @@ PromoCarousel.show(
     autoAdvance: true,
     autoAdvanceDuration: Duration(seconds: 5),
     pauseOnInteraction: true,
+
+    // Audio Feedback (v1.2)
+    slideChangeSound: 'assets/sounds/page_turn.mp3',
+    ctaClickSound: 'assets/sounds/click.mp3',
+
+    // Hero Animations (v1.2)
+    enableHeroAnimations: true,
 
     // Progress
     showProgressBar: true,
@@ -414,6 +428,24 @@ void main() {
   PromoCarousel.debugMode = true;
   runApp(MyApp());
 }
+```
+
+### Internationalization (v1.2)
+
+The package includes built-in localization. To enable it, add the delegates to your `MaterialApp`:
+
+```dart
+MaterialApp(
+  localizationsDelegates: [
+    PromoLocalizationsDelegate(),
+    GlobalMaterialLocalizations.delegate,
+    // ...
+  ],
+  supportedLocales: [
+    Locale('en'),
+    Locale('my'),
+  ],
+)
 ```
 
 ## 🎨 Theming

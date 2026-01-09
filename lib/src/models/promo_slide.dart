@@ -68,6 +68,12 @@ enum TransitionType {
   /// Rotate transition
   rotate,
 
+  /// Cube transition
+  cube,
+
+  /// 3D flip transition
+  flip3D,
+
   /// No transition
   none,
 }
@@ -164,6 +170,12 @@ class PromoRules {
   /// Device types that should see this slide
   final List<DeviceType>? deviceTypes;
 
+  /// Countries that should see this slide (ISO code, e.g., ['US', 'GB'])
+  final List<String>? countries;
+
+  /// Regions that should see this slide (e.g., ['California', 'London'])
+  final List<String>? regions;
+
   /// Custom condition evaluator
   final bool Function()? customCondition;
 
@@ -176,6 +188,8 @@ class PromoRules {
     this.showBeforeDate,
     this.userSegments,
     this.deviceTypes,
+    this.countries,
+    this.regions,
     this.customCondition,
   });
 
@@ -184,6 +198,8 @@ class PromoRules {
     String? currentVersion,
     List<String>? currentUserSegments,
     DeviceType? currentDeviceType,
+    String? currentCountry,
+    String? currentRegion,
   }) {
     // Date range check
     final now = DateTime.now();
@@ -211,6 +227,20 @@ class PromoRules {
       if (!deviceTypes!.contains(currentDeviceType)) return false;
     }
 
+    // Geolocation check
+    if (countries != null &&
+        countries!.isNotEmpty &&
+        currentCountry != null &&
+        !countries!.contains(currentCountry)) {
+      return false;
+    }
+    if (regions != null &&
+        regions!.isNotEmpty &&
+        currentRegion != null &&
+        !regions!.contains(currentRegion)) {
+      return false;
+    }
+
     // Custom condition
     if (customCondition != null && !customCondition!()) {
       return false;
@@ -228,6 +258,8 @@ class PromoRules {
     'showBeforeDate': showBeforeDate?.toIso8601String(),
     'userSegments': userSegments,
     'deviceTypes': deviceTypes?.map((e) => e.name).toList(),
+    'countries': countries,
+    'regions': regions,
   };
 
   /// Creates a new [PromoRules] from a JSON map
@@ -251,6 +283,8 @@ class PromoRules {
             ),
           )
           .toList(),
+      countries: (json['countries'] as List?)?.cast<String>(),
+      regions: (json['regions'] as List?)?.cast<String>(),
     );
   }
 }
@@ -281,13 +315,19 @@ class PromoSlide {
   /// Use this to inject personalized UI from the host app.
   final WidgetBuilder? customContentBuilder;
 
-  /// Optional image asset path for image-type slides
+  /// Optional image path (asset or URL) for image-type slides
   final String? imageAsset;
 
   /// Optional video asset path or URL for video-type slides
   /// Supports both local assets (e.g., 'assets/video.mp4')
   /// and network URLs (e.g., 'https://example.com/video.mp4')
   final String? videoAsset;
+
+  /// Optional audio asset path for slide-specific feedback
+  final String? audioAsset;
+
+  /// Optional Hero animation tag
+  final String? heroTag;
 
   /// Whether to show video controls
   final bool showVideoControls;
@@ -312,6 +352,8 @@ class PromoSlide {
     this.customContentBuilder,
     this.imageAsset,
     this.videoAsset,
+    this.audioAsset,
+    this.heroTag,
     this.showVideoControls = true,
     this.backgroundColor,
     this.semanticLabel,
@@ -328,6 +370,8 @@ class PromoSlide {
     'rules': rules.toJson(),
     'imageAsset': imageAsset,
     'videoAsset': videoAsset,
+    'audioAsset': audioAsset,
+    'heroTag': heroTag,
     'showVideoControls': showVideoControls,
     'backgroundColor': backgroundColor?.toARGB32(),
     'semanticLabel': semanticLabel,
@@ -348,6 +392,8 @@ class PromoSlide {
       rules: PromoRules.fromJson(json['rules'] as Map<String, dynamic>),
       imageAsset: json['imageAsset'] as String?,
       videoAsset: json['videoAsset'] as String?,
+      audioAsset: json['audioAsset'] as String?,
+      heroTag: json['heroTag'] as String?,
       showVideoControls: json['showVideoControls'] as bool? ?? true,
       backgroundColor: json['backgroundColor'] != null
           ? Color(json['backgroundColor'] as int)

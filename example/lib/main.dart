@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:promo_carousel/promo_carousel.dart';
 
+import 'l10n/app_localizations.dart';
 import 'video_examples_page.dart';
 
 void main() {
@@ -18,7 +20,18 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Promo Carousel Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      localizationsDelegates: const [
+        PromoLocalizationsDelegate(),
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [Locale('en'), Locale('my')],
+      locale: const Locale('my'),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
       home: const DemoPage(),
     );
   }
@@ -76,7 +89,33 @@ class _DemoPageState extends State<DemoPage> {
             style: Theme.of(context).textTheme.titleMedium,
           ),
           Text('Slides Viewed: $_slidesViewed'),
+          const SizedBox(height: 16),
+          // Hero Animation Target
+          Center(
+            child: Hero(
+              tag: 'promo_image_hero',
+              child: Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.image,
+                  size: 40,
+                  color: Colors.deepPurple,
+                ),
+              ),
+            ),
+          ),
           const SizedBox(height: 24),
+
+          _buildButton(
+            context,
+            'Hero Animation Demo',
+            () => _showHeroAnimationCarousel(context),
+          ),
 
           _buildButton(
             context,
@@ -124,6 +163,27 @@ class _DemoPageState extends State<DemoPage> {
             context,
             'Preview Mode (All Slides)',
             () => _showPreviewCarousel(context),
+          ),
+          const Divider(),
+          _buildButton(
+            context,
+            '3D Transitions (Cube)',
+            () => _show3DTransitionCarousel(context, TransitionType.cube),
+          ),
+          _buildButton(
+            context,
+            '3D Transitions (Flip)',
+            () => _show3DTransitionCarousel(context, TransitionType.flip3D),
+          ),
+          _buildButton(
+            context,
+            'Audio Feedback',
+            () => _showAudioCarousel(context),
+          ),
+          _buildButton(
+            context,
+            'Geolocation Rules (US Only)',
+            () => _showGeolocationCarousel(context, 'US'),
           ),
         ],
       ),
@@ -300,6 +360,92 @@ class _DemoPageState extends State<DemoPage> {
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text('Action: $action → $target')));
+  }
+
+  void _show3DTransitionCarousel(BuildContext context, TransitionType type) {
+    PromoCarousel.show(
+      context: context,
+      slides: _getStandardSlides(),
+      config: PromoCarouselConfig(
+        transitionType: type,
+        transitionDuration: const Duration(milliseconds: 800),
+        showCloseButton: true,
+      ),
+      onAction: _handleAction,
+    );
+  }
+
+  void _showAudioCarousel(BuildContext context) {
+    PromoCarousel.show(
+      context: context,
+      slides: [
+        PromoSlide(
+          id: 'audio_slide',
+          title: 'Per-Slide Sound',
+          subtitle: 'This slide plays a unique sound when shown',
+          visualType: PromoVisualType.featureHighlight,
+          audioAsset: 'sounds/alert.mp3',
+          cta: PromoCTA(text: 'Nice!', action: PromoAction.close),
+          rules: const PromoRules(),
+        ),
+        ..._getStandardSlides(),
+      ],
+      config: const PromoCarouselConfig(
+        ctaClickSound: 'sounds/cta_click.mp3',
+        slideChangeSound: 'sounds/page_turn.mp3',
+        showCloseButton: true,
+      ),
+      onAction: _handleAction,
+    );
+  }
+
+  void _showGeolocationCarousel(BuildContext context, String country) {
+    final slides = [
+      PromoSlide(
+        id: 'us_only_offer',
+        title: '🇺🇸 US Exclusive Offer',
+        subtitle: 'Only visible for users in the United States',
+        visualType: PromoVisualType.featureHighlight,
+        cta: PromoCTA(text: 'Claim Offer', action: PromoAction.close),
+        rules: const PromoRules(countries: ['US']),
+      ),
+      PromoSlide(
+        id: 'global_offer',
+        title: 'Global Feature',
+        subtitle: 'Visible to everyone everywhere',
+        visualType: PromoVisualType.featureHighlight,
+        cta: PromoCTA(text: 'Got it', action: PromoAction.close),
+        rules: const PromoRules(),
+      ),
+    ];
+
+    PromoCarousel.show(
+      context: context,
+      slides: slides,
+      currentCountry: country,
+      onAction: _handleAction,
+    );
+  }
+
+  void _showHeroAnimationCarousel(BuildContext context) {
+    PromoCarousel.show(
+      context: context,
+      slides: [
+        PromoSlide(
+          id: 'hero_demo',
+          title: 'Hero Animation',
+          subtitle: 'The image will animate back to the page!',
+          visualType: PromoVisualType.image,
+          imageAsset:
+              'https://image.shutterstock.com/image-vector/super-promo-3d-editable-text-260nw-2442897457.jpg',
+          heroTag: 'promo_image_hero',
+          cta: PromoCTA(text: 'Close and Watch', action: PromoAction.close),
+          rules: const PromoRules(),
+        ),
+      ],
+      config: const PromoCarouselConfig(enableHeroAnimations: true),
+      onAction: _handleAction,
+    );
   }
 
   List<PromoSlide> _getStandardSlides() {

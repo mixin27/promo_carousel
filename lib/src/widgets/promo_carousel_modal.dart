@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../controllers/promo_carousel_controller.dart';
+import '../l10n/promo_localizations.dart';
 import '../models/promo_carousel_config.dart';
 import '../models/promo_slide.dart';
 import 'promo_slide_content.dart';
@@ -188,7 +189,10 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
                 if (widget.config.showSkipButton)
                   TextButton(
                     onPressed: _handleSkipAll,
-                    child: Text(widget.config.skipButtonText),
+                    child: Text(
+                      PromoLocalizations.of(context)?.skip ??
+                          widget.config.skipButtonText,
+                    ),
                   )
                 else
                   const SizedBox(width: 48),
@@ -198,7 +202,7 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
                   IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: _handleClose,
-                    tooltip: 'Close',
+                    tooltip: PromoLocalizations.of(context)?.close ?? 'Close',
                   )
                 else
                   const SizedBox(width: 48),
@@ -217,46 +221,93 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
               itemCount: widget.slides.length,
               itemBuilder: (context, index) {
                 final slide = widget.slides[index];
+                final transitionType = widget.config.transitionType;
 
-                return Semantics(
-                  label:
-                      slide.semanticLabel ??
-                      '${slide.title}, slide ${index + 1} of ${widget.slides.length}',
-                  child: Padding(
-                    padding: widget.config.cardPadding,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Visual content
-                        PromoSlideContent(slide: slide),
+                return ListenableBuilder(
+                  listenable: _controller.pageController,
+                  builder: (context, _) {
+                    double scrollOffset = 0.0;
+                    if (_controller.pageController.hasClients) {
+                      scrollOffset =
+                          (_controller.pageController.page ?? 0.0) - index;
+                    }
 
-                        const SizedBox(height: 24),
+                    final Widget child = Padding(
+                      padding: widget.config.cardPadding,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Visual content
+                          PromoSlideContent(
+                            slide: slide,
+                            enableHeroAnimations:
+                                widget.config.enableHeroAnimations,
+                          ),
 
-                        // Title
-                        Text(
-                          slide.title,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                          textAlign: TextAlign.center,
-                        ),
+                          const SizedBox(height: 24),
 
-                        // Subtitle
-                        if (slide.subtitle != null) ...[
-                          const SizedBox(height: 8),
+                          // Title
                           Text(
-                            slide.subtitle!,
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurfaceVariant,
-                                ),
+                            slide.title,
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.bold),
                             textAlign: TextAlign.center,
                           ),
+
+                          // Subtitle
+                          if (slide.subtitle != null) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              slide.subtitle!,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+
+                    // Apply advanced animations
+                    if (transitionType == TransitionType.cube) {
+                      return Transform(
+                        transform: Matrix4.identity()
+                          ..setEntry(3, 2, 0.001)
+                          ..rotateY(scrollOffset * (3.14159 / 2)),
+                        alignment: scrollOffset > 0
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: child,
+                      );
+                    } else if (transitionType == TransitionType.flip3D) {
+                      return Transform(
+                        transform: Matrix4.identity()
+                          ..setEntry(3, 2, 0.001)
+                          ..rotateY(scrollOffset * 3.14159),
+                        alignment: Alignment.center,
+                        child: child,
+                      );
+                    } else if (transitionType == TransitionType.scale) {
+                      final scale = 1.0 - (scrollOffset.abs() * 0.3);
+                      return Transform.scale(scale: scale, child: child);
+                    } else if (transitionType == TransitionType.rotate) {
+                      return Transform.rotate(
+                        angle: scrollOffset * 0.5,
+                        child: child,
+                      );
+                    } else if (transitionType == TransitionType.fade) {
+                      return Opacity(
+                        opacity: (1.0 - scrollOffset.abs()).clamp(0.0, 1.0),
+                        child: child,
+                      );
+                    }
+
+                    return child;
+                  },
                 );
               },
             ),
@@ -319,7 +370,8 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
                           _controller.onUserInteraction();
                         },
                         title: Text(
-                          "Don't show again",
+                          PromoLocalizations.of(context)?.dontShowAgain ??
+                              "Don't show again",
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                         controlAffinity: ListTileControlAffinity.leading,

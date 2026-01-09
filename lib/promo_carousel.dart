@@ -14,6 +14,9 @@ import 'src/widgets/promo_carousel_modal.dart';
 // Controllers
 export 'src/controllers/promo_carousel_controller.dart';
 
+// Localizations
+export 'src/l10n/promo_localizations.dart';
+
 // Models
 export 'src/models/promo_carousel_config.dart';
 export 'src/models/promo_slide.dart';
@@ -60,6 +63,8 @@ class PromoCarousel {
     String? currentVersion,
     List<String>? currentUserSegments,
     DeviceType? currentDeviceType,
+    String? currentCountry,
+    String? currentRegion,
   }) async {
     // Apply global debug mode
     final effectiveConfig = config.copyWith(
@@ -73,6 +78,8 @@ class PromoCarousel {
             currentVersion: currentVersion,
             currentUserSegments: currentUserSegments,
             currentDeviceType: currentDeviceType,
+            currentCountry: currentCountry,
+            currentRegion: currentRegion,
             debugMode: effectiveConfig.debugMode,
           )
         : slides;
@@ -135,6 +142,8 @@ class PromoCarousel {
     String? currentVersion,
     List<String>? currentUserSegments,
     DeviceType? currentDeviceType,
+    String? currentCountry,
+    String? currentRegion,
   }) async {
     final bottomSheetConfig = (config ?? const PromoCarouselConfig()).copyWith(
       displayMode: DisplayMode.bottomSheet,
@@ -151,6 +160,8 @@ class PromoCarousel {
       currentVersion: currentVersion,
       currentUserSegments: currentUserSegments,
       currentDeviceType: currentDeviceType,
+      currentCountry: currentCountry,
+      currentRegion: currentRegion,
     );
   }
 
@@ -166,6 +177,8 @@ class PromoCarousel {
     String? currentVersion,
     List<String>? currentUserSegments,
     DeviceType? currentDeviceType,
+    String? currentCountry,
+    String? currentRegion,
   }) async {
     final fullscreenConfig = (config ?? const PromoCarouselConfig()).copyWith(
       displayMode: DisplayMode.fullscreen,
@@ -182,6 +195,8 @@ class PromoCarousel {
       currentVersion: currentVersion,
       currentUserSegments: currentUserSegments,
       currentDeviceType: currentDeviceType,
+      currentCountry: currentCountry,
+      currentRegion: currentRegion,
     );
   }
 
@@ -198,12 +213,16 @@ class PromoCarousel {
     String? currentVersion,
     List<String>? currentUserSegments,
     DeviceType? currentDeviceType,
+    String? currentCountry,
+    String? currentRegion,
   }) async {
     final filtered = await PromoCarouselController.filterSlides(
       slides,
       currentVersion: currentVersion,
       currentUserSegments: currentUserSegments,
       currentDeviceType: currentDeviceType,
+      currentCountry: currentCountry,
+      currentRegion: currentRegion,
     );
     return filtered.isNotEmpty;
   }

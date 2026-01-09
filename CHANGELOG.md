@@ -1,6 +1,11 @@
-## 1.1.1
+## 1.2.0
 
-- doc: Update `README.md` to add noticing of platforms support
+- Hero animations between slides
+- Audio feedback options
+- More transition effects (cube, 3D flip)
+- Geolocation-based rules
+- Built-in i18n support with ARB files
+- doc: Update `README.md`
 
 ## 1.1.0
 

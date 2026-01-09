@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../models/promo_slide.dart';
@@ -8,8 +9,15 @@ class PromoSlideContent extends StatelessWidget {
   /// The slide to display
   final PromoSlide slide;
 
+  /// Whether to enable Hero animations
+  final bool enableHeroAnimations;
+
   /// Creates a new [PromoSlideContent]
-  const PromoSlideContent({super.key, required this.slide});
+  const PromoSlideContent({
+    super.key,
+    required this.slide,
+    this.enableHeroAnimations = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,20 +27,33 @@ class PromoSlideContent extends StatelessWidget {
     }
 
     // Fall back to built-in visual types
+    Widget content;
     switch (slide.visualType) {
       case PromoVisualType.image:
-        return _buildImageContent(context);
+        content = _buildImageContent(context);
+        break;
       case PromoVisualType.video:
-        return _buildVideoContent(context);
+        content = _buildVideoContent(context);
+        break;
       case PromoVisualType.searchBar:
-        return _buildSearchBarContent(context);
+        content = _buildSearchBarContent(context);
+        break;
       case PromoVisualType.featureHighlight:
-        return _buildFeatureHighlight(context);
+        content = _buildFeatureHighlight(context);
+        break;
       case PromoVisualType.animation:
-        return _buildAnimationContent(context);
+        content = _buildAnimationContent(context);
+        break;
       case PromoVisualType.custom:
-        return _buildDefaultContent(context);
+        content = _buildDefaultContent(context);
+        break;
     }
+
+    if (slide.heroTag != null && enableHeroAnimations) {
+      return Hero(tag: slide.heroTag!, child: content);
+    }
+
+    return content;
   }
 
   Widget _buildImageContent(BuildContext context) {
@@ -40,17 +61,35 @@ class PromoSlideContent extends StatelessWidget {
       return _buildDefaultContent(context);
     }
 
+    final isNetwork =
+        slide.imageAsset!.startsWith('http://') ||
+        slide.imageAsset!.startsWith('https://');
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
-      child: Image.asset(
-        slide.imageAsset!,
-        height: 200,
-        width: double.infinity,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return _buildErrorContent(context, 'Image failed to load');
-        },
-      ),
+      child: isNetwork
+          ? CachedNetworkImage(
+              imageUrl: slide.imageAsset!,
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              placeholder: (context, url) => Container(
+                height: 200,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                child: const Center(child: CircularProgressIndicator()),
+              ),
+              errorWidget: (context, url, error) =>
+                  _buildErrorContent(context, 'Image failed to load'),
+            )
+          : Image.asset(
+              slide.imageAsset!,
+              height: 200,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return _buildErrorContent(context, 'Image failed to load');
+              },
+            ),
     );
   }
 
