@@ -61,7 +61,7 @@ class VideoExamplesPage extends StatelessWidget {
           title: 'Welcome Tutorial',
           subtitle: 'Learn the basics in 30 seconds',
           visualType: PromoVisualType.video,
-          videoAsset: 'assets/videos/tutorial.mp4',
+          videoAsset: 'assets/videos/promo_video.mp4',
           cta: PromoCTA(text: 'Continue', action: PromoAction.close),
           rules: const PromoRules(showOnce: true),
           semanticLabel: 'Welcome tutorial video',
@@ -71,7 +71,7 @@ class VideoExamplesPage extends StatelessWidget {
           title: 'Advanced Features',
           subtitle: 'Discover what you can do',
           visualType: PromoVisualType.video,
-          videoAsset: 'assets/videos/features.mp4',
+          videoAsset: 'assets/videos/promo_video.mp4',
           cta: PromoCTA(
             text: 'Get Started',
             action: PromoAction.navigate,
@@ -161,7 +161,7 @@ class VideoExamplesPage extends StatelessWidget {
           title: 'Quick Tour',
           subtitle: 'Local asset video',
           visualType: PromoVisualType.video,
-          videoAsset: 'assets/videos/quick_tour.mp4',
+          videoAsset: 'assets/videos/promo_video.mp4',
           cta: PromoCTA(
             text: 'Next',
             action: PromoAction.navigate,
@@ -174,7 +174,8 @@ class VideoExamplesPage extends StatelessWidget {
           title: 'Latest Updates',
           subtitle: 'Streamed live from our CDN',
           visualType: PromoVisualType.video,
-          videoAsset: 'https://example.com/promo/latest.mp4',
+          videoAsset:
+              'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
           cta: PromoCTA(
             text: 'Watch Full Video',
             action: PromoAction.openFeature,
@@ -247,7 +248,8 @@ class VideoSlideExamples {
       title: 'Watch Our Story',
       subtitle: 'Streamed in HD',
       visualType: PromoVisualType.video,
-      videoAsset: 'https://example.com/videos/story.mp4',
+      videoAsset:
+          'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
       cta: PromoCTA(text: 'Continue', action: PromoAction.close),
       rules: const PromoRules(showOnce: true),
     );
@@ -260,7 +262,7 @@ class VideoSlideExamples {
       title: 'Tutorial',
       subtitle: 'Learn in 60 seconds',
       visualType: PromoVisualType.video,
-      videoAsset: 'assets/videos/tutorial.mp4',
+      videoAsset: 'assets/videos/promo_video.mp4',
       cta: PromoCTA(
         text: 'Start Learning',
         action: PromoAction.navigate,

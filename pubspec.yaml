@@ -22,7 +22,6 @@ dev_dependencies:
 platforms:
   android:
   ios:
-  linux:
   macos:
   web:
   windows:
