@@ -4,7 +4,7 @@
 - **Audio Feedback** - Global and per-slide sound effects
 - **3D Transitions** - Cube and Flip 3D page transitions
 - **Geolocation Rules** - Filter slides by country and region
-- **Internationalization** - Built-in support for multiple languages (EN, MY included)
+- **Internationalization** - Built-in support for 14 languages (EN, MY, ES, FR, DE, JA, ZH, KO, HI, AR, PT, RU, TH, VI)
 - **Enhanced Images** - Transparently handle local assets OR network images with caching
 - doc: Update `README.md`
 

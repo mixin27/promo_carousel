@@ -53,8 +53,8 @@ class PromoCarouselConfig {
   /// Whether to show skip all button
   final bool showSkipButton;
 
-  /// Text for skip button
-  final String skipButtonText;
+  /// Text for skip button. If null, uses localized "Skip".
+  final String? skipButtonText;
 
   /// Enable swipe gestures
   final bool enableSwipeGestures;
@@ -141,7 +141,7 @@ class PromoCarouselConfig {
     this.showCloseButton = true,
     this.showDontShowAgain = false,
     this.showSkipButton = false,
-    this.skipButtonText = 'Skip',
+    this.skipButtonText,
     this.enableSwipeGestures = true,
     this.enableTapToAdvance = false,
     this.swipeThreshold = 0.3,

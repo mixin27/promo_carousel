@@ -10,8 +10,14 @@ class PromoLocalizations {
   final Locale locale;
 
   /// Returns the localizations for the given context
-  static PromoLocalizations? of(BuildContext context) {
-    return Localizations.of<PromoLocalizations>(context, PromoLocalizations);
+  ///
+  /// Falls back to a default instance if no delegate is found in the tree,
+  /// using the system locale or English as a last resort.
+  static PromoLocalizations of(BuildContext context) {
+    return Localizations.of<PromoLocalizations>(context, PromoLocalizations) ??
+        PromoLocalizations(
+          Localizations.maybeLocaleOf(context) ?? const Locale('en'),
+        );
   }
 
   static const _localizedValues = {

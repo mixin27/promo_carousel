@@ -190,8 +190,8 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
                   TextButton(
                     onPressed: _handleSkipAll,
                     child: Text(
-                      PromoLocalizations.of(context)?.skip ??
-                          widget.config.skipButtonText,
+                      widget.config.skipButtonText ??
+                          PromoLocalizations.of(context).skip,
                     ),
                   )
                 else
@@ -202,7 +202,7 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
                   IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: _handleClose,
-                    tooltip: PromoLocalizations.of(context)?.close ?? 'Close',
+                    tooltip: PromoLocalizations.of(context).close,
                   )
                 else
                   const SizedBox(width: 48),
@@ -370,8 +370,7 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
                           _controller.onUserInteraction();
                         },
                         title: Text(
-                          PromoLocalizations.of(context)?.dontShowAgain ??
-                              "Don't show again",
+                          PromoLocalizations.of(context).dontShowAgain,
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                         controlAffinity: ListTileControlAffinity.leading,
