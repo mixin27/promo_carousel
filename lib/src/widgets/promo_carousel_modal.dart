@@ -400,20 +400,23 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
         widget.config.respectReducedMotion &&
         MediaQuery.of(context).disableAnimations;
 
-    Widget content = Container(
-      constraints: const BoxConstraints(maxWidth: 400, maxHeight: 600),
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(widget.config.borderRadius),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+    Widget content = Material(
+      color: Colors.transparent,
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 400, maxHeight: 600),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(widget.config.borderRadius),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.3),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: _buildContent(),
       ),
-      child: _buildContent(),
     );
 
     // Apply backdrop blur if needed
