@@ -1,10 +1,11 @@
 ## 1.2.0
 
-- Hero animations between slides
-- Audio feedback options
-- More transition effects (cube, 3D flip)
-- Geolocation-based rules
-- Built-in i18n support with ARB files
+- **Hero Animations** - Smooth transitions between the carousel and host app
+- **Audio Feedback** - Global and per-slide sound effects
+- **3D Transitions** - Cube and Flip 3D page transitions
+- **Geolocation Rules** - Filter slides by country and region
+- **Internationalization** - Built-in support for multiple languages (EN, MY included)
+- **Enhanced Images** - Transparently handle local assets OR network images with caching
 - doc: Update `README.md`
 
 ## 1.1.0

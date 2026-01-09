@@ -18,7 +18,7 @@ A flexible, production-ready Flutter package for creating beautiful promotional 
 - 🔊 **Audio Feedback** - Global and per-slide sound effects
 - 🧊 **3D Transitions** - Cube and Flip 3D page transitions
 - 🗺️ **Geolocation Rules** - Filter slides by country and region
-- 🌐 **Internationalization** - Built-in support for multiple languages (EN, ES included)
+- 🌐 **Internationalization** - Built-in support for multiple languages (EN, MY included)
 - 🖼️ **Enhanced Images** - Transparently handle local assets OR network images with caching
 
 ## 📱 Platform Support
