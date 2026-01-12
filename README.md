@@ -136,6 +136,7 @@ Available CTA actions:
 - `PromoAction.navigate` - Navigate to a route
 - `PromoAction.openFeature` - Open a specific feature
 - `PromoAction.openPaywall` - Show paywall/upgrade screen
+- `PromoAction.next` - Move to next slide (Will complete if last slide)
 - `PromoAction.close` - Simply close the modal
 - `PromoAction.custom` - Custom action with callback
 

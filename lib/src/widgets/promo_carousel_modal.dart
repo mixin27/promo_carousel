@@ -83,6 +83,16 @@ class _PromoCarouselModalState extends State<PromoCarouselModal>
       cta.onCustomAction!();
     }
 
+    if (cta.action == PromoAction.next) {
+      if (_controller.isLastPage) {
+        _controller.completeCarousel();
+        _handleClose();
+      } else {
+        _controller.nextPage();
+      }
+      return;
+    }
+
     // Handle action
     if (cta.action == PromoAction.close) {
       if (_controller.isLastPage) {

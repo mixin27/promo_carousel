@@ -32,6 +32,9 @@ enum PromoAction {
   /// Open a paywall
   openPaywall,
 
+  /// Next slide
+  next,
+
   /// Close the carousel
   close,
 

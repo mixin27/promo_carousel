@@ -475,6 +475,14 @@ class _DemoPageState extends State<DemoPage> {
         rules: const PromoRules(showOnce: false),
       ),
       PromoSlide(
+        id: 'next_slide_test',
+        title: 'Next Slide Test',
+        subtitle: 'Next slide test',
+        visualType: PromoVisualType.searchBar,
+        cta: PromoCTA(text: 'Next Slide', action: PromoAction.next),
+        rules: const PromoRules(showOnce: false),
+      ),
+      PromoSlide(
         id: 'premium_offer',
         title: 'Unlock Premium',
         subtitle: 'Get access to exclusive features',
