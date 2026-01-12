@@ -1,3 +1,7 @@
+## 1.2.1
+
+- Add `PromoAction.next` to move to next slide
+
 ## 1.2.0
 
 - **Hero Animations** - Smooth transitions between the carousel and host app
